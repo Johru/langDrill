@@ -1,0 +1,42 @@
+SLOVÍČKO – VERZE S TEORIÍ
+
+Tento balíček obsahuje zdrojový projekt a hotové sestavení ve složce dist.
+Neotevírejte index.html dvojklikem. Aplikace potřebuje webový server.
+
+LOKÁLNÍ SPUŠTĚNÍ NA POČÍTAČI
+1. Nainstalujte Node.js 24 LTS.
+2. Otevřete terminál ve složce s package.json.
+3. Spusťte npm install
+4. Spusťte npm run dev
+5. Otevřete adresu, kterou terminál vypíše (obvykle http://localhost:5173).
+
+VERCEL
+Importujte projekt z Git repozitáře. Soubor vercel.json obsahuje nastavení:
+Framework Vite, příkaz npm run build, výstupní složka dist.
+Databázi ani backend nenastavujte.
+
+UKÁZKOVÉ LEKCE
+První spuštění automaticky nabídne dvě německé lekce.
+JSON příklady jsou v public/examples. Obsahují i teorii.
+Formát theory je popsán v README.md včetně ukázky textu, tabulky a SVG.
+
+Na počítači tlačítko Nápověda a teorie rozbalí pravý panel.
+Na telefonu se zobrazí modální okno. Lekce bez theory fungují i nadále.
+
+VERZE 1.2 – DASHBOARD A MAZÁNÍ
+Dashboard ukazuje pokrok, poslední procvičování, úspěšnost a další údaje.
+Smazat odstraní lekci i její pokrok až po potvrzení.
+Import nyní vypíše srozumitelný výsledek a chyby pro každý soubor.
+
+VERZE 1.3 – SESSION A FRONTA KARTIČEK
+V kartičkové lekci nastavte limit session (výchozí 50) a balíček (15).
+Známé karty automaticky nahrazují nové z poolu této session.
+Neznámé se vracejí na konec aktivní fronty.
+Mezi session lze přepínat, opakovat celý pool nebo promíchat celou lekci.
+Pořadí i rozehrané fronty se ukládají a jsou součástí zálohy.
+
+VERZE 1.3.1 – NASTAVENÍ
+Výchozí hodnoty: část lekce 50 karet, aktivní balíček 15.
+Balíček lze měnit okamžitě při učení, karta zůstane i otočená.
+Změna velikosti části vyžádá potvrzení a zamíchá celou lekci.
+Popisky používají české názvy Část lekce a Zásoba.
