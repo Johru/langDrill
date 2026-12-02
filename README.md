@@ -115,6 +115,8 @@ Vercel: Framework Preset `Vite`, Build Command `npm run build`, Output Directory
 
 Repozitář: https://github.com/Johru/langDrill. Projekt i `package.json` jsou přímo v kořeni repozitáře; původní distribuční balíček se do Gitu neposílá.
 
+Produkční aplikace: https://langdrill-seven.vercel.app. Vercel projekt `johrus-projects/langdrill` je propojený s GitHub repozitářem. Pro zachování lokálních dat používejte tuto stabilní produkční adresu.
+
 Ve Vercelu importujte tento GitHub repozitář, ponechte Root Directory `.` a Node.js `24.x`. Nastavení buildu se načte z `vercel.json`; proměnné prostředí nejsou potřeba. Produkční větev je `main`. Po propojení Git integrace každý push na `main` automaticky nasadí novou produkční verzi. GitHub Actions při každém pushi a pull requestu spouští testy a produkční build.
 
 Import čte JSON lokálně přes File API a ukládá obsah lekcí do IndexedDB společně s pokrokem. JSON se na Vercel ani GitHub neodesílá. Obnovení stránky, zavření prohlížeče nebo nový deploy na stejné doméně data zachová. Jiný prohlížeč, zařízení, subdoména nebo náhledový deployment má samostatná data. Anonymní režim a smazání dat webu mohou data odstranit; export zálohy slouží k přenosu i obnově.
