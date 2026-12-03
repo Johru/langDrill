@@ -188,3 +188,7 @@ Výchozí hodnoty zůstávají 50 karet na část lekce a 15 karet v aktivním b
 V Nastavení a záloha jsou dvě volby společné pro všechny lekce: Ignorovat velká a malá písmena (výchozí zapnuto) a Ignorovat interpunkci (výchozí vypnuto). Volby se automaticky ukládají do IndexedDB tohoto prohlížeče, odděleně od lekcí. Původní pole `caseSensitive` zůstává kvůli kompatibilitě importu, při hodnocení rozhoduje uživatelská volba. Ignorování interpunkce odstraní Unicode interpunkční znaky (např. tečky, čárky, uvozovky, apostrofy, spojovníky); diakritika, matematické symboly a znění slov zůstávají významné. Samotná interpunkce se za správnou odpověď nepovažuje.
 
 Po chybném vyhodnocení je dostupné tlačítko Uznat moji odpověď. Započítá jeden správný pokus, označí otázku jako zvládnutou a přejde na další. Při chybě ukládání zůstane současná odpověď na obrazovce pro opakování. Uznání platí pro tento pokus; neupravuje seznam `acceptedAnswers` ani nepřidává trvalé alternativy. Nastavení tolerance není součástí exportu zálohy lekcí a pokroku.
+
+## Jazyk rozhraní
+
+Přepínač Čeština / English je v hlavičce. Při prvním načtení se vybere první podporovaný jazyk z nastavení prohlížeče (jinak angličtina). Ruční volba se uloží do localStorage pod klíčem `slovicko-ui-language`; při nedostupném úložišti funguje pro aktuální návštěvu. Přepnutí mění rozhraní, datumové formáty a jazyk návodu pro AI včetně kopírování a stažení. Obsah a ID importovaných i ukázkových lekcí a jejich pokrok zůstávají stejné. Jazyk rozhraní se řídí nezávisle na jazyce procvičované lekce.

@@ -1,3 +1,4 @@
+import {t} from './i18n.ts';
 import { z } from 'zod';
 import {ensureFlashcards,advanceFlashcard,reconcileFlashcards,type FlashcardPlan} from './flashcards.ts';
 const text=z.string().trim().min(1);
@@ -40,29 +41,29 @@ function describeIssue(issue:z.core.$ZodIssue):string {
  const path=issue.path;const field=String(path[path.length-1]??'');
  let where='';
  const itemIndex=path.indexOf('items');const theoryIndex=path.indexOf('theory');
- if(itemIndex>=0&&typeof path[itemIndex+1]==='number')where=`Otázka ${Number(path[itemIndex+1])+1}: `;
- if(theoryIndex>=0&&typeof path[theoryIndex+1]==='number')where=`Blok teorie ${Number(path[theoryIndex+1])+1}: `;
- if(issue.code==='custom')return where+issue.message;
- if(field==='type')return where+(theoryIndex>=0?'Neznámý typ teorie. Podporujeme text, tabulky a obrázky SVG.':'Neznámý typ cvičení. Aplikace podporuje kartičky a doplňování slov. Požádej autora o opravu typu lekce.');
- const fields:Record<string,string>={id:'identifikátor (id)',title:'název lekce',version:'verze lekce',language:'jazyk',level:'úroveň',description:'popis',items:'seznam otázek',theory:'seznam bloků teorie',front:'zadání kartičky',back:'odpověď kartičky',prompt:'věta k doplnění',acceptedAnswers:'seznam správných odpovědí',hint:'nápověda',explanation:'vysvětlení',caseSensitive:'rozlišování velkých písmen',text:'text teorie',columns:'záhlaví tabulky',rows:'řádky tabulky',svg:'SVG obrázek',alt:'slovní popis obrázku',caption:'popisek'};
- const label=fields[field]??(path.includes('acceptedAnswers')?'správná odpověď':path.includes('rows')?'buňka tabulky':'údaj v lekci');
- if(field==='version')return where+'Verze lekce musí být celé číslo alespoň 1.';
- if(issue.code==='too_small')return where+`Pole „${label}“ nesmí být prázdné.`;
- if(issue.code==='too_big')return where+`Pole „${label}“ je příliš dlouhé. SVG může mít nejvýše milion znaků.`;
- return where+`Pole „${label}“ chybí nebo má nesprávný formát. Zkontroluj jej v JSON souboru, případně požádej autora o opravu.`;
+ if(itemIndex>=0&&typeof path[itemIndex+1]==='number')where=t("Otázka {0}: ",[Number(path[itemIndex+1])+1]);
+ if(theoryIndex>=0&&typeof path[theoryIndex+1]==='number')where=t("Blok teorie {0}: ",[Number(path[theoryIndex+1])+1]);
+ if(issue.code==='custom')return where+t(issue.message);
+ if(field==='type')return where+(theoryIndex>=0?t("Neznámý typ teorie. Podporujeme text, tabulky a obrázky SVG."):t("Neznámý typ cvičení. Aplikace podporuje kartičky a doplňování slov. Požádej autora o opravu typu lekce."));
+ const fields:Record<string,string>={id:t("identifikátor (id)"),title:t("název lekce"),version:t("verze lekce"),language:t("jazyk"),level:t("úroveň"),description:t("popis"),items:t("seznam otázek"),theory:t("seznam bloků teorie"),front:t("zadání kartičky"),back:t("odpověď kartičky"),prompt:t("věta k doplnění"),acceptedAnswers:t("seznam správných odpovědí"),hint:t("nápověda"),explanation:t("vysvětlení"),caseSensitive:t("rozlišování velkých písmen"),text:t("text teorie"),columns:t("záhlaví tabulky"),rows:t("řádky tabulky"),svg:t("SVG obrázek"),alt:t("slovní popis obrázku"),caption:t("popisek")};
+ const label=fields[field]??(path.includes('acceptedAnswers')?t("správná odpověď"):path.includes('rows')?t("buňka tabulky"):t("údaj v lekci"));
+ if(field==='version')return where+t("Verze lekce musí být celé číslo alespoň 1.");
+ if(issue.code==='too_small')return where+t("Pole „{0}“ nesmí být prázdné.",[label]);
+ if(issue.code==='too_big')return where+t("Pole „{0}“ je příliš dlouhé. SVG může mít nejvýše milion znaků.",[label]);
+ return where+t("Pole „{0}“ chybí nebo má nesprávný formát. Zkontroluj jej v JSON souboru, případně požádej autora o opravu.",[label]);
 }
 export function parseBundle(raw:unknown):{lessons:Lesson[],errors:string[]}{
- if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error('Soubor neobsahuje balíček lekcí. Vyber JSON vytvořený pro aplikaci Slovíčko.');
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new Error(t("Soubor neobsahuje balíček lekcí. Vyber JSON vytvořený pro aplikaci Slovíčko."));
  const obj=raw as Record<string,unknown>;
- if(obj.schemaVersion!==1)throw new Error(obj.schemaVersion===undefined?'V souboru chybí označení formátu schemaVersion: 1. Požádej autora o balíček pro Slovíčko.':'Tuto verzi formátu balíčku aplikace zatím nepodporuje. Potřebuje schemaVersion: 1.');
- if(!Array.isArray(obj.lessons))throw new Error('V souboru chybí seznam lekcí (lessons). Vyber celý balíček, ne samostatnou otázku.');
- if(!obj.lessons.length)throw new Error('Balíček je prázdný – neobsahuje žádné lekce.');
+ if(obj.schemaVersion!==1)throw new Error(obj.schemaVersion===undefined?t("V souboru chybí označení formátu schemaVersion: 1. Požádej autora o balíček pro Slovíčko."):t("Tuto verzi formátu balíčku aplikace zatím nepodporuje. Potřebuje schemaVersion: 1."));
+ if(!Array.isArray(obj.lessons))throw new Error(t("V souboru chybí seznam lekcí (lessons). Vyber celý balíček, ne samostatnou otázku."));
+ if(!obj.lessons.length)throw new Error(t("Balíček je prázdný – neobsahuje žádné lekce."));
  const lessons:Lesson[]=[];const errors:string[]=[];
  for(const [index,item]of obj.lessons.entries()){
-  const label=item&&typeof item==='object'&&'title'in item&&typeof item.title==='string'?`Lekce „${item.title}“`:`Lekce ${index+1}`;
+  const label=item&&typeof item==='object'&&'title'in item&&typeof item.title==='string'?t("Lekce „{0}“",[item.title]):t("Lekce {0}",[index+1]);
   const result=lessonSchema.safeParse(item);
-  if(result.success){if(lessons.some(l=>l.id===result.data.id))errors.push(`${label}: stejné ID už používá jiná lekce v tomto souboru. Přidali jsme jen první výskyt.`);else lessons.push(result.data);}
-  else{const descriptions=[...new Set(result.error.issues.map(describeIssue))];errors.push(`${label}: ${descriptions.slice(0,3).join(' ')}${descriptions.length>3?` A dalších ${descriptions.length-3} problémů.`:''}`);}
+  if(result.success){if(lessons.some(l=>l.id===result.data.id))errors.push(t("{0}: stejné ID už používá jiná lekce v tomto souboru. Přidali jsme jen první výskyt.",[label]));else lessons.push(result.data);}
+  else{const descriptions=[...new Set(result.error.issues.map(describeIssue))];errors.push(`${label}: ${descriptions.slice(0,3).join(' ')}${descriptions.length>3?t(" A dalších {0} problémů.",[descriptions.length-3]):''}`);}
  }
  return {lessons,errors};
 }

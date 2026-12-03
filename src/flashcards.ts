@@ -1,3 +1,4 @@
+import {t} from './i18n.ts';
 import type {Lesson,Progress} from './engine.ts';
 import {shuffle} from './engine.ts';
 export type CardRun={pool:string[],queue:string[],pending:string[],learned:string[],run:number};
@@ -12,7 +13,7 @@ function createRun(pool:string[],deckSize:number,learned:string[]=[],run=1):Card
 }
 function sync(p:Progress,f:FlashcardPlan):Progress{const run=f.sessions[String(f.sessionIndex)];return {...p,flashcards:f,queue:[...run.queue],deferred:[],round:run.run,updatedAt:Date.now()};}
 function makePlan(p:Progress,order:string[],sessionSize:number,deckSize:number,mixed:boolean,known:string[]=[]):Progress{
- if(!positive(sessionSize)||!positive(deckSize)||deckSize>sessionSize)throw new Error('Zadej celé kladné počty. Velikost balíčku nesmí být větší než počet karet v jedné části.');
+ if(!positive(sessionSize)||!positive(deckSize)||deckSize>sessionSize)throw new Error(t("Zadej celé kladné počty. Velikost balíčku nesmí být větší než počet karet v jedné části."));
  const f:FlashcardPlan={sessionSize,deckSize,sessionIndex:0,order:[...order],mixed,sessions:{}};
  for(let i=0;i<sessionCount(f);i++)f.sessions[String(i)]=createRun(sessionPool(f,i),deckSize,known);
  return sync(p,f);
@@ -24,14 +25,14 @@ export function ensureFlashcards(l:Lesson,p:Progress):Progress{
  return first===undefined?next:selectSession(next,Number(first));
 }
 export function configureFlashcards(p:Progress,sessionSize:number,deckSize:number):Progress{
- const f=p.flashcards;if(!f)throw new Error('Nejdřív otevři kartičkovou lekci.');
- if(!positive(sessionSize)||!positive(deckSize)||deckSize>sessionSize)throw new Error('Zadej celé kladné počty. Velikost balíčku nesmí být větší než počet karet v jedné části.');
+ const f=p.flashcards;if(!f)throw new Error(t("Nejdřív otevři kartičkovou lekci."));
+ if(!positive(sessionSize)||!positive(deckSize)||deckSize>sessionSize)throw new Error(t("Zadej celé kladné počty. Velikost balíčku nesmí být větší než počet karet v jedné části."));
  if(f.sessionSize!==sessionSize)return makePlan(p,shuffle(f.order),sessionSize,deckSize,true);
  const sessions=Object.fromEntries(Object.entries(f.sessions).map(([key,s])=>{const remaining=[...s.queue,...s.pending];return [key,{...s,queue:remaining.slice(0,deckSize),pending:remaining.slice(deckSize)}];}));
  return sync(p,{...f,deckSize,sessions});
 }
 export function selectSession(p:Progress,index:number):Progress{
- const f=p.flashcards;if(!f||!Number.isInteger(index)||index<0||index>=sessionCount(f))throw new Error('Tato část není v lekci dostupná.');
+ const f=p.flashcards;if(!f||!Number.isInteger(index)||index<0||index>=sessionCount(f))throw new Error(t("Tato část není v lekci dostupná."));
  return sync(p,{...f,sessionIndex:index});
 }
 export function repeatSession(p:Progress):Progress{
@@ -52,7 +53,7 @@ export function advanceFlashcard(p:Progress,ok:boolean):Progress{
  return sync({...p,mastered,attempts:p.attempts+1,correct:p.correct+Number(ok)},{...f,sessions:{...f.sessions,[String(f.sessionIndex)]:next}});
 }
 export function reconcileFlashcards(old:Lesson,next:Lesson,p:Progress,mastered:string[]):Progress{
- if(next.type!=='flashcards')throw new Error('Tato lekce není kartičková.');
+ if(next.type!=='flashcards')throw new Error(t("Tato lekce není kartičková."));
  const oldF=p.flashcards;const available=next.items.map(i=>i.id);const valid=new Set(available);
  const previousOrder=oldF?.order??old.items.map(i=>i.id);const order=[...previousOrder.filter(id=>valid.has(id)),...available.filter(id=>!previousOrder.includes(id))];
  const base={...p,version:next.version,mastered};
