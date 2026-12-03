@@ -2,6 +2,10 @@
 
 Jednoduchá česká aplikace pro jazykové lekce, React + TypeScript + Vite, Dexie/IndexedDB a Zod. Bez backendu; data patří konkrétnímu prohlížeči a doméně.
 
+## Tvorba lekcí s AI
+
+Odkaz Instrukce pro AI v patičce i v Nastavení a záloha otevře návod, který lze zkopírovat do schránky nebo stáhnout jako `slovicko-instrukce-pro-ai.md`. Obsahuje zadání k doplnění, formát obou typů lekcí, pravidla alternativních odpovědí, teorii, úplný JSON příklad a postup aktualizací. Předejte návod AI, doplňte požadované téma a vygenerovaný `.json` importujte přes Přidat lekce. Pokud prohlížeč schránku nepovolí, aplikace označí text pro ruční kopírování. Zdroj návodu je v `src/lessonInstructions.md`.
+
 ## Spuštění
 
 Vyžaduje Node.js 22.18+ nebo 24 a npm.
