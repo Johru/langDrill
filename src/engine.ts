@@ -23,7 +23,18 @@ export type Progress={flashcards?:FlashcardPlan,lessonId:string,version:number,q
 export function shuffle<T>(a:T[]):T[]{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 export function fresh(l:Lesson):Progress{const p:Progress={lessonId:l.id,version:l.version,queue:shuffle(l.items.map(i=>i.id)),deferred:[],mastered:[],round:1,attempts:0,correct:0,updatedAt:Date.now()};return ensureFlashcards(l,p);}
 export function advance(p:Progress,ok:boolean):Progress{if(p.flashcards)return advanceFlashcard(p,ok);if(!p.queue.length)return p;const [id,...rest]=p.queue;let deferred=ok?[...p.deferred]:[...p.deferred,id];let queue=rest;let round=p.round;if(!queue.length&&deferred.length){queue=shuffle(deferred);deferred=[];round++;}return {...p,queue,deferred,round,mastered:ok?[...p.mastered,id]:p.mastered,attempts:p.attempts+1,correct:p.correct+Number(ok),updatedAt:Date.now()};}
-export function answerMatches(value:string,answers:string[],caseSensitive=false){const norm=(s:string)=>{const t=s.normalize('NFC').trim().replace(/\s+/g,' ');return caseSensitive?t:t.toLocaleLowerCase('de');};return answers.some(a=>norm(a)===norm(value));}
+export type AnswerOptions={ignoreCase:boolean,ignorePunctuation:boolean};
+export const defaultAnswerOptions:AnswerOptions={ignoreCase:true,ignorePunctuation:false};
+export function answerMatches(value:string,answers:string[],options:AnswerOptions=defaultAnswerOptions){
+ const norm=(s:string)=>{
+  let t=s.normalize('NFC');
+  if(options.ignorePunctuation)t=t.replace(/\p{P}/gu,'');
+  t=t.trim().replace(/\s+/g,' ');
+  return options.ignoreCase?t.toLocaleLowerCase('de'):t;
+ };
+ const normalized=norm(value);
+ return normalized.length>0&&answers.some(a=>norm(a)===normalized);
+}
 export function mergeProgress(old:Lesson,next:Lesson,p:Progress):Progress{const oldItems=new Map(old.items.map(i=>[i.id,JSON.stringify(i)]));const same=new Set(next.items.filter(i=>oldItems.get(i.id)===JSON.stringify(i)).map(i=>i.id));const mastered=p.mastered.filter(id=>same.has(id));if(next.type==='flashcards')return reconcileFlashcards(old,next,p,mastered);return {...fresh(next),mastered,queue:shuffle(next.items.filter(i=>!mastered.includes(i.id)).map(i=>i.id)),attempts:p.attempts,correct:p.correct};}
 function describeIssue(issue:z.core.$ZodIssue):string {
  const path=issue.path;const field=String(path[path.length-1]??'');

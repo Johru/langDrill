@@ -63,7 +63,7 @@ Příklady jsou v `public/examples/`. `nemcina-ukazka.json` obsahuje oba typy le
 
 `schemaVersion` musí být 1. ID lekce musí být globálně jedinečné napříč soubory (např. jazyk.autor.tema). ID položek musí být jedinečná v lekci. `version` je kladné celé číslo. Zachovejte ID při aktualizacích a zvyšte verzi lekce. Stejná nebo starší verze se při běžném importu přeskočí. Aktualizace ponechá zvládnutí obsahově nezměněných položek a z ostatních sestaví nový balíček; rozehrané pořadí a číslo kola se resetují. Změna typu cvičení je změnou obsahu.
 
-Doplňovací věta musí mít právě jedno `___`. Odpovědi se porovnávají po sjednocení Unicode, ořezání a sjednocení mezer. Velikost písmen se ignoruje, pokud `caseSensitive` není true. Diakritika a interpunkce se neignorují; alternativy přidejte do acceptedAnswers.
+Doplňovací věta musí mít právě jedno `___`. Odpovědi se porovnávají po sjednocení Unicode, ořezání a sjednocení mezer. Velikost písmen a interpunkci řídí globální nastavení uživatele. Diakritika se nadále kontroluje; alternativy přidejte do acceptedAnswers.
 
 Při importu se ověří celý JSON a následně každá lekce samostatně. Vadné lekce se přeskočí s chybou, ostatní z téhož souboru se importují. Při otevření lekce se formát znovu ověří. Obsah je prostý text, nikoli HTML nebo spustitelný kód.
 
@@ -178,3 +178,9 @@ Výchozí hodnoty zůstávají 50 karet na část lekce a 15 karet v aktivním b
 - Karet v balíčku: platná hodnota se použije ihned během procvičování, bez potvrzení. Zachová aktuální kartu včetně otočení, známé karty i pořadí čekajících karet. Zmenšení přesune přebytečné karty před čekající zásobu, zvětšení je z ní doplní. Hodnota musí být od 1 do velikosti části.
 - Karet v jedné části: po zadání a klepnutí na Změnit rozdělení se otevře modální potvrzení. Teprve Promíchat a pokračovat promíchá celou lekci a vytvoří nové části. Ponechat beze změny nebo Escape zachová všechny dosavadní fronty i otočenou kartu. Pokud je nová část menší než balíček, potvrzení upozorní na současné zmenšení balíčku.
 - Promíchat celou lekci používá stejné modální potvrzení. Celkové znalosti karet a statistiky odpovědí zůstanou zachované, průchody jednotlivými částmi začnou znovu.
+
+## Uživatelské hodnocení doplňovaček
+
+V Nastavení a záloha jsou dvě volby společné pro všechny lekce: Ignorovat velká a malá písmena (výchozí zapnuto) a Ignorovat interpunkci (výchozí vypnuto). Volby se automaticky ukládají do IndexedDB tohoto prohlížeče, odděleně od lekcí. Původní pole `caseSensitive` zůstává kvůli kompatibilitě importu, při hodnocení rozhoduje uživatelská volba. Ignorování interpunkce odstraní Unicode interpunkční znaky (např. tečky, čárky, uvozovky, apostrofy, spojovníky); diakritika, matematické symboly a znění slov zůstávají významné. Samotná interpunkce se za správnou odpověď nepovažuje.
+
+Po chybném vyhodnocení je dostupné tlačítko Uznat moji odpověď. Započítá jeden správný pokus, označí otázku jako zvládnutou a přejde na další. Při chybě ukládání zůstane současná odpověď na obrazovce pro opakování. Uznání platí pro tento pokus; neupravuje seznam `acceptedAnswers` ani nepřidává trvalé alternativy. Nastavení tolerance není součástí exportu zálohy lekcí a pokroku.
