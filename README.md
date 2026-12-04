@@ -192,3 +192,7 @@ Po chybném vyhodnocení je dostupné tlačítko Uznat moji odpověď. Započít
 ## Jazyk rozhraní
 
 Přepínač Čeština / English je v hlavičce. Při prvním načtení se vybere první podporovaný jazyk z nastavení prohlížeče (jinak angličtina). Ruční volba se uloží do localStorage pod klíčem `slovicko-ui-language`; při nedostupném úložišti funguje pro aktuální návštěvu. Přepnutí mění rozhraní, datumové formáty a jazyk návodu pro AI včetně kopírování a stažení. Obsah a ID importovaných i ukázkových lekcí a jejich pokrok zůstávají stejné. Jazyk rozhraní se řídí nezávisle na jazyce procvičované lekce.
+
+## Kompaktní pracovní rozhraní
+
+Přehled začíná seznamem lekcí s kompaktními statistikami, filtrem a importem. Nastavení kartiček je dostupné tlačítkem přímo nad kartou; otevře dialog pro velikost balíčku, rozdělení lekce a promíchání. Výběr části zůstává u cvičení. Teorii lze sbalit přímo v záhlaví jejího panelu; na mobilu zůstává samostatným dialogem. Otevření lekce vrátí stránku nahoru a přehled importu se během procvičování nezobrazuje.

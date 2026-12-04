@@ -1,6 +1,6 @@
 import {t} from './i18n.ts';
 import {useEffect,useRef,useState} from 'react';
-import {BookOpen,X} from 'lucide-react';
+import {BookOpen,PanelRightClose,X} from 'lucide-react';
 import type {TheoryBlock} from './engine';
 
 function SvgFigure({block}:{block:Extract<TheoryBlock,{type:'svg'}>}) {
@@ -15,6 +15,6 @@ export function TheoryPanel({blocks,onClose}:{blocks:TheoryBlock[],onClose:()=>v
   const dialog=useRef<HTMLDialogElement>(null);
   useEffect(()=>{const mq=window.matchMedia('(max-width: 760px)');const change=()=>setMobile(mq.matches);mq.addEventListener('change',change);return()=>mq.removeEventListener('change',change);},[]);
   useEffect(()=>{if(mobile){const el=dialog.current;el?.showModal();const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{el?.close();document.body.style.overflow=previous;};}const escape=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose();};window.addEventListener('keydown',escape);return()=>window.removeEventListener('keydown',escape);},[mobile,onClose]);
-  const contents=<><div className="theory-heading"><div><span className="theory-kicker"><BookOpen size={16}/>{t("OPORA PŘI UČENÍ")}</span><h2 id="theory-title">{t("Nápověda a teorie")}</h2></div><button className="icon-btn" aria-label={t("Zavřít teorii")} onClick={onClose} autoFocus={mobile}><X size={21}/></button></div><TheoryContent blocks={blocks}/></>;
+  const contents=<><div className="theory-heading"><h2 id="theory-title"><BookOpen size={18}/>{t("Nápověda a teorie")}</h2><button className="theory-collapse" aria-label={t(mobile?"Zavřít teorii":"Sbalit teorii")} onClick={onClose} autoFocus={mobile}>{mobile?<X size={18}/>:<PanelRightClose size={18}/>}<span>{t(mobile?"Zavřít":"Sbalit teorii")}</span></button></div><TheoryContent blocks={blocks}/></>;
   return mobile?<dialog id="lesson-theory" className="theory-dialog" ref={dialog} aria-labelledby="theory-title" onCancel={e=>{e.preventDefault();onClose();}} onClick={e=>{if(e.target===e.currentTarget){const rect=e.currentTarget.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)onClose();}}}>{contents}</dialog>:<aside id="lesson-theory" className="theory-panel" aria-labelledby="theory-title">{contents}</aside>;
 }

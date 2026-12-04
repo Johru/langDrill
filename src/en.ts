@@ -1,4 +1,7 @@
 export const english:Record<string,string>={
+ 'Nastavení kartiček':'Card settings',
+ 'Jak procvičování funguje':'How practice works',
+ 'Velikost balíčku se mění ihned. Aktuální karta a pokrok zůstanou zachované.':'Deck size changes immediately. Your current card and progress are kept.',
  'Zadání':'Question',
  'Místní úložiště se nepodařilo otevřít. Zkontroluj nastavení prohlížeče a obnov stránku.':'Could not open local storage. Check your browser settings and reload the page.',
  'Nastavení se nepodařilo uložit. Zkus to znovu; předchozí volby zůstaly zachované.':'Could not save your settings. Try again; your previous choices have been kept.',
